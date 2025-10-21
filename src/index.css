@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Sanya Sinha Portfolio - The Black Horizon */
+    /* Jet Black Base */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    /* Glass Cards with Depth */
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    /* Electric Cyan - Primary Glow */
+    --primary: 189 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --primary-glow: 189 100% 60%;
+
+    /* Royal Purple - Secondary Accent */
+    --secondary: 258 90% 66%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-glow: 258 90% 76%;
+
+    /* Muted Elements */
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Accents */
+    --accent: 189 100% 50%;
+    --accent-foreground: 0 0% 4%;
+
+    /* Borders with Subtle Glow */
+    --border: 189 50% 20%;
+    --input: 0 0% 12%;
+    --ring: 189 100% 50%;
+
+    /* Popover */
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --radius: 1rem;
+
+    /* Custom Gradients */
+    --gradient-aurora: linear-gradient(135deg, hsl(189 100% 50% / 0.1), hsl(258 90% 66% / 0.1));
+    --gradient-glow: radial-gradient(circle at center, hsl(189 100% 50% / 0.2), transparent 70%);
+    
+    /* Shadows with Glow */
+    --shadow-glow-cyan: 0 0 40px hsl(189 100% 50% / 0.3);
+    --shadow-glow-purple: 0 0 40px hsl(258 90% 66% / 0.3);
+    --shadow-depth: 0 20px 60px hsl(0 0% 0% / 0.8);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: hsl(var(--card) / 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.3);
+}
+
+.glass-hover {
+  transition: var(--transition-smooth);
+}
+
+.glass-hover:hover {
+  background: hsl(var(--card) / 0.6);
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+/* Glow Effects */
+.glow-text-cyan {
+  text-shadow: 0 0 20px hsl(var(--primary) / 0.5),
+               0 0 40px hsl(var(--primary) / 0.3);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 20px hsl(var(--secondary) / 0.5),
+               0 0 40px hsl(var(--secondary) / 0.3);
+}
+
+.glow-border-cyan {
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.4),
+              inset 0 0 20px hsl(var(--primary) / 0.1);
+}
+
+.glow-border-purple {
+  box-shadow: 0 0 20px hsl(var(--secondary) / 0.4),
+              inset 0 0 20px hsl(var(--secondary) / 0.1);
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Particle Background */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
